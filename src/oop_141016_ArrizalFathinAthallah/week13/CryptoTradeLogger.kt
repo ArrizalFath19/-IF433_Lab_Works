@@ -3,6 +3,7 @@ package oop_141016_ArrizalFathinAthallah.week13
 import java.io.File
 import java.io.FileNotFoundException
 
+
 data class TradeRecord(
     val id: Int,
     val symbol: String,
@@ -11,9 +12,11 @@ data class TradeRecord(
     val pnl: Double
 )
 
+
 fun TradeRecord.toCsv(): String {
     return "$id,$symbol,$type,$margin,$pnl"
 }
+
 
 fun fromCsvTrade(line: String): TradeRecord? {
     return try {
@@ -31,15 +34,17 @@ fun fromCsvTrade(line: String): TradeRecord? {
         println("(Log) Data korup diabaikan: $line")
         return null
     }
+}
 
-    fun saveTrades(trades: List<TradeRecord>, path: String) {
-        File(path).printWriter().use { writer ->
-            trades.forEach {
-                writer.println(it.toCsv())
-            }
+
+fun saveTrades(trades: List<TradeRecord>, path: String) {
+    File(path).printWriter().use { writer ->
+        trades.forEach {
+            writer.println(it.toCsv())
         }
     }
 }
+
 
 fun loadTrades(path: String): List<TradeRecord> {
     return try {
@@ -52,12 +57,17 @@ fun loadTrades(path: String): List<TradeRecord> {
     }
 }
 
+
 fun main() {
     val trades = listOf(
         TradeRecord(1, "BTCUSDT", "Long", 100.0, 25.5),
         TradeRecord(2, "ETHUSDT", "Short", 150.0, -10.0)
     )
-
     saveTrades(trades, "crypto_trades.csv")
+
+    File("crypto_trades.csv").appendText(
+        "CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n"
+    )
 }
+
 
